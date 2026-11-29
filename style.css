@@ -6,3 +6,7 @@
     box-sizing: border-box;
     font-family: "El Messiri", sans-serif;
 }
+
+.low-sleep{
+    background-color: red;
+}
