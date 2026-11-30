@@ -49,7 +49,7 @@ function updateStats(list) {
     const statsText = document.querySelector('#statsText');
 
     if (list.length === 0) {
-        statsText.textContent = 'Нет записей';
+        statsText.textContent = 'Нет записей :(';
         return;
     }
 
@@ -111,6 +111,30 @@ function saveEdit(id) {
     const newSleep = block.querySelector('.edit-sleep').value;
     const newWake = block.querySelector('.edit-wake').value;
     const newQuality = Number(block.querySelector('.edit-quality').value);
+
+    if (newDate === '' || newSleep === '' || newWake === '' || newQuality === '') {
+        statsText.textContent = 'Заполните все поля!';
+        return;
+    }
+
+    if (newSleep === newWake) {
+        statsText.textContent = 'Время отхода ко сну не может совпадать с временем подъёма!';
+        return;
+    }
+
+    const todayEdit = new Date().toLocaleDateString('sv-SE');
+
+    if (newDate > todayEdit) {
+        statsText.textContent = 'Этот день ещё не наступил!';
+        return;
+    }
+
+    const duplicateEdit = records.some(record => record.newDate === newDate);
+
+    if (duplicateEdit) {
+        statsText.textContent = 'Запись за этот день уже существует!';
+        return;
+    }
 
     const record = records.find(r => { return r.id === id; });
     record.date = newDate;
